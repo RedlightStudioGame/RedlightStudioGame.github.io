@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,6 @@
     <title>REDlight — Independent Game Studio</title>
 
     <meta name="description" content="REDlight is an independent game studio creating atmospheric worlds and psychological experiences.">
-
     <meta name="theme-color" content="#090b09">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,6 +23,7 @@
 
     <!-- HEADER -->
     <header class="site-header">
+
         <div class="container header-inner">
 
             <a href="index.html" class="logo">
@@ -39,6 +40,7 @@
             </nav>
 
         </div>
+
     </header>
 
 
@@ -47,6 +49,24 @@
         <!-- HERO -->
         <section class="hero" id="home">
 
+            <!-- IMAGE BACKGROUND -->
+            <div class="hero-background hero-image"></div>
+
+            <!-- VIDEO BACKGROUND -->
+            <video
+                class="hero-background hero-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata">
+            </video>
+
+            <!-- DARK OVERLAY -->
+            <div class="hero-overlay"></div>
+
+
+            <!-- HERO CONTENT -->
             <div class="container hero-content">
 
                 <p class="small-title">
@@ -252,7 +272,10 @@
     </footer>
 
 
-    <!-- SCRIPTS -->
+    <!-- CONFIGURATION -->
+    <script src="js/config.js"></script>
+
+    <!-- MAIN SCRIPT -->
     <script src="js/main.js"></script>
 
 </body>
