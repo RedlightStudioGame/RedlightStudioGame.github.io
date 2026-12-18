@@ -1,317 +1,259 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REDlight — Independent Game Studio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap');
+    <title>REDlight — Independent Game Studio</title>
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <meta name="description" content="REDlight is an independent game studio creating atmospheric worlds and psychological experiences.">
 
-html {
-    scroll-behavior: smooth;
-}
+    <meta name="theme-color" content="#090b09">
 
-body {
-    background: #090b09;
-    color: #e8e8e4;
-    font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
-}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 10;
-    opacity: .13;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
-}
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
-header {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 30px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 5;
-}
-
-.logo {
-    font-family: 'Oswald', sans-serif;
-    font-size: 25px;
-    letter-spacing: 5px;
-}
-
-.logo span {
-    color: #a52c2c;
-}
-
-nav {
-    display: flex;
-    gap: 30px;
-}
-
-nav a {
-    color: #aaa;
-    text-decoration: none;
-    font-size: 11px;
-    letter-spacing: 2px;
-    transition: .3s;
-}
-
-nav a:hover {
-    color: #b93a3a;
-}
-
-.hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 100px 12%;
-    position: relative;
-    background:
-    radial-gradient(ellipse at 75% 45%, #351616 0%, transparent 35%),
-    linear-gradient(110deg, #090b09 35%, #11110f 100%);
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    right: 12%;
-    top: 20%;
-    width: 1px;
-    height: 60%;
-    background: linear-gradient(transparent, #8b2929, transparent);
-    opacity: .5;
-}
-
-.small-title {
-    color: #a63a3a;
-    letter-spacing: 5px;
-    font-size: 10px;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    font-family: 'Oswald', sans-serif;
-    font-size: clamp(65px, 12vw, 145px);
-    font-weight: 400;
-    line-height: .95;
-    letter-spacing: 4px;
-}
-
-.hero h1 span {
-    color: #a52c2c;
-}
-
-.hero p {
-    color: #888;
-    font-size: 13px;
-    letter-spacing: 2px;
-    margin-top: 30px;
-    line-height: 2;
-}
-
-.hero-bottom {
-    position: absolute;
-    bottom: 40px;
-    left: 12%;
-    color: #555;
-    font-size: 10px;
-    letter-spacing: 3px;
-}
-
-section {
-    padding: 120px 12%;
-}
-
-.section-label {
-    color: #a52c2c;
-    font-size: 10px;
-    letter-spacing: 5px;
-    margin-bottom: 25px;
-}
-
-h2 {
-    font-family: 'Oswald', sans-serif;
-    font-size: clamp(40px, 6vw, 75px);
-    font-weight: 400;
-    letter-spacing: 2px;
-}
-
-.about {
-    background: #0e100e;
-}
-
-.about-text {
-    max-width: 650px;
-    margin-top: 35px;
-    color: #888;
-    font-size: 14px;
-    line-height: 2.2;
-}
-
-.game {
-    background:
-    radial-gradient(ellipse at 80% 50%, #281414, transparent 45%),
-    #090b09;
-}
-
-.game-box {
-    margin-top: 50px;
-    border: 1px solid #292929;
-    padding: 45px;
-    transition: .4s;
-}
-
-.game-box:hover {
-    border-color: #853030;
-    background: #11100f;
-}
-
-.game-box h3 {
-    font-family: 'Oswald', sans-serif;
-    font-size: 42px;
-    font-weight: 400;
-    letter-spacing: 3px;
-}
-
-.game-box p {
-    color: #888;
-    font-size: 13px;
-    line-height: 2;
-    margin-top: 20px;
-    max-width: 500px;
-}
-
-.game-tag {
-    display: inline-block;
-    margin-top: 30px;
-    color: #a52c2c;
-    font-size: 10px;
-    letter-spacing: 3px;
-}
-
-.contact {
-    background: #0e100e;
-}
-
-.contact p {
-    color: #888;
-    margin-top: 25px;
-    font-size: 13px;
-    line-height: 2;
-}
-
-footer {
-    padding: 35px 12%;
-    display: flex;
-    justify-content: space-between;
-    border-top: 1px solid #222;
-    color: #555;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.reveal {
-    opacity: 0;
-    transform: translateY(25px);
-    transition: 1s;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-@media(max-width: 600px) {
-    header {
-        padding: 25px 6%;
-    }
-
-    nav {
-        gap: 12px;
-    }
-
-    nav a {
-        font-size: 9px;
-        letter-spacing: 1px;
-    }
-
-    .logo {
-        font-size: 19px;
-        letter-spacing: 3px;
-    }
-
-    .hero {
-        padding: 100px 8%;
-    }
-
-    section {
-        padding: 90px 8%;
-    }
-
-    .game-box {
-        padding: 25px;
-    }
-
-    footer {
-        padding: 30px 8%;
-        gap: 15px;
-        flex-direction: column;
-    }
-}
-</style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-<header>
-    <div class="logo">RED<span>LIGHT</span></div>
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-inner">
 
-    <nav>
-        <a href="#about">ABOUT</a>
-        <a href="#games">GAMES</a>
-        <a href="#contact">CONTACT</a>
-    </nav>
-</header>
+            <a href="index.html" class="logo">
+                RED<span>LIGHT</span>
+            </a>
 
-<main>
+            <nav class="main-nav">
+                <a href="index.html">HOME</a>
+                <a href="games/memory-is-wrong/">GAMES</a>
+                <a href="pages/about.html">ABOUT</a>
+                <a href="pages/news.html">NEWS</a>
+                <a href="pages/press-kit.html">PRESS KIT</a>
+                <a href="pages/contact.html">CONTACT</a>
+            </nav>
 
-<div class="hero">
-    <div class="small-title">INDEPENDENT GAME STUDIO</div>
+        </div>
+    </header>
 
-    <h1>WE CREATE<br>
-    <span>WORLDS.</span></h1>
 
-    <p>
-        STORIES THAT STAY WITH YOU.<br>
-        MEMORIES THAT YOU CANNOT TRUST.
-    </p>
+    <main>
 
-    <div class="hero-bottom">
-        REDLIGHT STUDIO — EST. 2026
-    </div>
-</div>
+        <!-- HERO -->
+        <section class="hero" id="home">
 
-<section class="about reveal" id="about">
-    <div class="section-label">01 / ABOUT US</div>
+            <div class="container hero-content">
 
-    <h2>BEYOND<br>REALITY.</h2>
+                <p class="small-title">
+                    INDEPENDENT GAME STUDIO
+                </p>
 
-    <p class="about-text">
-        REDlight is an independent game studio focused
-        on creating atmospheric experiences, psychological
-        horror and
+                <h1>
+                    WE CREATE<br>
+                    <span>WORLDS.</span>
+                </h1>
+
+                <p class="hero-description">
+                    STORIES THAT STAY WITH YOU.<br>
+                    MEMORIES THAT YOU CANNOT TRUST.
+                </p>
+
+                <a href="games/memory-is-wrong/" class="btn">
+                    EXPLORE OUR GAMES
+                </a>
+
+                <div class="hero-bottom">
+                    REDLIGHT STUDIO — EST. 2026
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+
+            <div class="container reveal">
+
+                <p class="section-label">
+                    01 / ABOUT US
+                </p>
+
+                <h2>
+                    BEYOND<br>
+                    REALITY.
+                </h2>
+
+                <p class="about-text">
+                    REDlight is an independent game studio focused
+                    on creating atmospheric experiences, psychological
+                    horror and memorable stories.
+
+                    We believe games can be more than entertainment.
+                    They can leave questions, emotions and memories
+                    that stay with you long after the screen goes dark.
+                </p>
+
+                <a href="pages/about.html" class="text-link">
+                    DISCOVER REDLIGHT →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- GAMES -->
+        <section class="game" id="games">
+
+            <div class="container reveal">
+
+                <p class="section-label">
+                    02 / OUR PROJECTS
+                </p>
+
+                <h2>
+                    GAMES.
+                </h2>
+
+                <article class="game-box">
+
+                    <p class="game-tag">
+                        FIRST PROJECT / IN DEVELOPMENT
+                    </p>
+
+                    <h3>
+                        MEMORY IS WRONG
+                    </h3>
+
+                    <p>
+                        Some memories are better left forgotten.
+
+                        A psychological horror experience where
+                        reality, memory and truth are not always
+                        what they seem.
+                    </p>
+
+                    <a href="games/memory-is-wrong/" class="btn">
+                        DISCOVER THE GAME
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- NEWS -->
+        <section class="news" id="news">
+
+            <div class="container reveal">
+
+                <p class="section-label">
+                    03 / LATEST UPDATES
+                </p>
+
+                <h2>
+                    NEWS & UPDATES.
+                </h2>
+
+                <p class="section-description">
+                    Follow the development of our projects
+                    and discover what's happening at REDlight.
+                </p>
+
+                <a href="pages/news.html" class="text-link">
+                    ALL NEWS →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRESS KIT -->
+        <section class="press" id="press">
+
+            <div class="container reveal">
+
+                <p class="section-label">
+                    04 / MEDIA & RESOURCES
+                </p>
+
+                <h2>
+                    PRESS KIT.
+                </h2>
+
+                <p class="section-description">
+                    Information, materials and resources
+                    about REDlight and our games.
+                </p>
+
+                <a href="pages/press-kit.html" class="text-link">
+                    EXPLORE PRESS KIT →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT -->
+        <section class="contact" id="contact">
+
+            <div class="container reveal">
+
+                <p class="section-label">
+                    05 / GET IN TOUCH
+                </p>
+
+                <h2>
+                    CONTACT.
+                </h2>
+
+                <p>
+                    For business inquiries, collaboration
+                    and other questions.
+                </p>
+
+                <a href="pages/contact.html" class="btn">
+                    CONTACT REDLIGHT
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container footer-inner">
+
+            <a href="index.html" class="logo">
+                RED<span>LIGHT</span>
+            </a>
+
+            <p class="footer-copy">
+                © 2026 REDlight. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/main.js"></script>
+
+</body>
+</html>
