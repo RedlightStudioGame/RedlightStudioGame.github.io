@@ -1,2 +1,2 @@
-# redlightstudio.github.io
+# RedlightStudioGame.github.io
 Official website of REDlight Studio
