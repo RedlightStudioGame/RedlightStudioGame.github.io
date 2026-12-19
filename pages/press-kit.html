@@ -1,0 +1,609 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Press Kit — REDlight</title>
+    <meta name="description" content="Official press kit for REDlight Studio and Memory is Wrong. Studio information, game description and press contact.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #090a09;
+            color: #e8e8e5;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 28px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+
+        .logo span,
+        .footer-logo span {
+            color: #9c2929;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #aaa;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #b83a3a;
+        }
+
+        .hero {
+            min-height: 65vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 150px 20px 90px;
+            position: relative;
+            background:
+                linear-gradient(rgba(5,7,6,0.55), #090a09),
+                url('../../images/backgrounds/hero-background.png') center/cover no-repeat;
+        }
+
+        .hero-label {
+            color: #a93636;
+            font-size: 11px;
+            letter-spacing: 5px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(55px, 9vw, 105px);
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            color: #aaa;
+            font-size: 14px;
+            max-width: 550px;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        .content {
+            max-width: 1100px;
+            margin: auto;
+            padding: 90px 30px 120px;
+        }
+
+        .section {
+            margin-bottom: 90px;
+        }
+
+        .section-label {
+            color: #a93636;
+            font-size: 10px;
+            letter-spacing: 4px;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 38px;
+            font-weight: 500;
+            margin-bottom: 22px;
+        }
+
+        .description {
+            color: #999;
+            font-size: 13px;
+            line-height: 2;
+            max-width: 750px;
+        }
+
+        .studio-card {
+            margin-top: 30px;
+            padding: 40px;
+            background: rgba(255,255,255,0.025);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .studio-card h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 27px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .game-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #171815, #0d0e0d);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .game-art {
+            min-height: 300px;
+            background:
+                linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.4)),
+                url('../../images/backgrounds/hero-background.png') center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-art span {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(25px, 4vw, 42px);
+            letter-spacing: 3px;
+            text-align: center;
+            text-shadow: 0 3px 20px #000;
+        }
+
+        .game-info h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 35px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .game-info p {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .info-list {
+            margin-top: 25px;
+            display: grid;
+            gap: 13px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding-bottom: 10px;
+            font-size: 11px;
+        }
+
+        .info-row span:first-child {
+            color: #777;
+        }
+
+        .info-row span:last-child {
+            color: #ddd;
+            text-align: right;
+        }
+
+        .assets-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .asset-item {
+            min-height: 150px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.025);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .asset-item strong {
+            font-family: 'Oswald', sans-serif;
+            font-size: 19px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .asset-item span {
+            color: #777;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        .coming-soon {
+            display: inline-block;
+            margin-top: 15px;
+            color: #a93636;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .contact-box {
+            padding: 45px;
+            background: rgba(255,255,255,0.025);
+            border-left: 2px solid #8e2929;
+        }
+
+        .contact-box h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 30px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .contact-box p {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+        }
+
+        .email-link {
+            color: #c65a5a;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .email-link:hover {
+            color: #fff;
+        }
+
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding: 45px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .footer-logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 22px;
+            letter-spacing: 3px;
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-socials a {
+            color: #888;
+            font-size: 10px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .footer-socials a:hover {
+            color: #b83a3a;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 22px 6%;
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 9px;
+            }
+
+            .hero {
+                min-height: 60vh;
+            }
+
+            .content {
+                padding: 65px 20px 90px;
+            }
+
+            .game-card {
+                grid-template-columns: 1fr;
+                padding: 22px;
+            }
+
+            .game-art {
+                min-height: 220px;
+            }
+
+            .assets-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-box {
+                padding: 30px 22px;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-socials {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="../../index.html" class="logo">RED<span>LIGHT</span></a>
+
+    <nav>
+        <a href="../../index.html">HOME</a>
+        <a href="../../index.html#games">GAMES</a>
+        <a href="about.html">ABOUT</a>
+        <a href="news.html">NEWS</a>
+        <a href="press-kit.html" class="active">PRESS KIT</a>
+        <a href="contact.html">CONTACT</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-label">REDLIGHT STUDIO</div>
+
+    <h1>PRESS KIT</h1>
+
+    <p>
+        Official information and media resources for
+        REDlight Studio and our projects.
+    </p>
+</section>
+
+<main class="content">
+
+    <section class="section">
+        <div class="section-label">ABOUT THE STUDIO</div>
+        <h2 class="section-title">REDlight</h2>
+
+        <p class="description">
+            REDlight is an independent game studio focused on
+            creating atmospheric worlds and memorable interactive
+            experiences. Our work explores psychological horror,
+            storytelling and the relationship between players
+            and the worlds they discover.
+        </p>
+
+        <div class="studio-card">
+            <h3>Studio Information</h3>
+
+            <div class="info-list">
+                <div class="info-row">
+                    <span>Studio</span>
+                    <span>REDlight</span>
+                </div>
+
+                <div class="info-row">
+                    <span>Type</span>
+                    <span>Independent Game Studio</span>
+                </div>
+
+                <div class="info-row">
+                    <span>Focus</span>
+                    <span>Atmospheric & Narrative Games</span>
+                </div>
+
+                <div class="info-row">
+                    <span>Website</span>
+                    <span>redlightstudiogame.github.io</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-label">FEATURED PROJECT</div>
+        <h2 class="section-title">Our Game</h2>
+
+        <div class="game-card">
+
+            <div class="game-art">
+                <span>MEMORY IS WRONG</span>
+            </div>
+
+            <div class="game-info">
+                <h3>Memory is Wrong</h3>
+
+                <p>
+                    Memory is Wrong is an upcoming psychological
+                    horror game about memory, uncertainty and
+                    the things we may not want to remember.
+                </p>
+
+                <div class="info-list">
+                    <div class="info-row">
+                        <span>Developer</span>
+                        <span>REDlight</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Genre</span>
+                        <span>Psychological Horror / Mystery</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Platform</span>
+                        <span>PC</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Engine</span>
+                        <span>Unity</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Release Date</span>
+                        <span>To be announced</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Status</span>
+                        <span>In Development</span>
+                    </div>
+                </div>
+
+                <a href="../games/memory-is-wrong/index.html" class="coming-soon">
+                    VIEW GAME PAGE →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-label">MEDIA RESOURCES</div>
+        <h2 class="section-title">Press Materials</h2>
+
+        <p class="description">
+            Official visual materials, screenshots and videos
+            will be made available here as the project develops.
+            This section will be updated with downloadable resources.
+        </p>
+
+        <div class="assets-grid">
+
+            <div class="asset-item">
+                <strong>LOGOS</strong>
+                <span>Studio and game logos</span>
+                <div class="coming-soon">COMING SOON</div>
+            </div>
+
+            <div class="asset-item">
+                <strong>SCREENSHOTS</strong>
+                <span>In-game screenshots and environments</span>
+                <div class="coming-soon">COMING SOON</div>
+            </div>
+
+            <div class="asset-item">
+                <strong>ARTWORK</strong>
+                <span>Official key art and promotional images</span>
+                <div class="coming-soon">COMING SOON</div>
+            </div>
+
+            <div class="asset-item">
+                <strong>TRAILERS</strong>
+                <span>Official trailers and videos</span>
+                <div class="coming-soon">COMING SOON</div>
+            </div>
+
+            <div class="asset-item">
+                <strong>GAME DESCRIPTION</strong>
+                <span>Short and long descriptions</span>
+                <div class="coming-soon">COMING SOON</div>
+            </div>
+
+            <div class="asset-item">
+                <strong>FACT SHEET</strong>
+                <span>Project details and specifications</span>
+                <div class="coming-soON">COMING SOON</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-label">GET IN TOUCH</div>
+        <h2 class="section-title">Press Contact</h2>
+
+        <div class="contact-box">
+            <h3>Media & Business Inquiries</h3>
+
+            <p>
+                For press inquiries, interviews, coverage,
+                collaboration proposals and other business
+                questions, please contact REDlight directly.
+            </p>
+
+            <a class="email-link" href="mailto:redlightsupport0@gmail.com">
+                redlightsupport0@gmail.com
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+
+    <a href="../../index.html" class="footer-logo">
+        RED<span>LIGHT</span>
+    </a>
+
+    <div class="copyright">
+        © 2026 REDLIGHT STUDIO. ALL RIGHTS RESERVED.
+    </div>
+
+    <div class="footer-socials">
+        <a href="https://www.youtube.com/@redldlight" target="_blank">YOUTUBE</a>
+        <a href="https://x.com/REDlighhtX" target="_blank">X</a>
+        <a href="https://www.tiktok.com/@redlight_game" target="_blank">TIKTOK</a>
+    </div>
+
+</footer>
+
+</body>
+</html>
+```
