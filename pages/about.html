@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Inter:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../../css/style.css">
 
@@ -176,6 +176,38 @@
         }
 
 
+        /* LANGUAGE SWITCHER */
+
+        .language-switcher {
+            display: flex;
+            align-items: center;
+            margin-left: 25px;
+            flex-shrink: 0;
+        }
+
+        .language-switcher select {
+            background: rgba(9,11,9,0.9);
+            color: #e8e8e0;
+            border: 1px solid rgba(255,255,255,0.18);
+            padding: 9px 11px;
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .language-switcher select:hover,
+        .language-switcher select:focus {
+            border-color: #a63b36;
+        }
+
+        .language-switcher option {
+            background: #090b09;
+            color: #e8e8e0;
+        }
+
+
         /* FOOTER NAVIGATION */
 
         .footer-navigation {
@@ -206,7 +238,34 @@
         }
 
 
+        /* JAPANESE */
+
+        html[lang="ja"] body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+        }
+
+        html[lang="ja"] h1,
+        html[lang="ja"] h2,
+        html[lang="ja"] h3 {
+            font-family: 'Noto Sans JP', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        html[lang="ja"] .about-hero h1 {
+            line-height: 1.25;
+        }
+
+
         /* MOBILE */
+
+        @media (max-width: 900px) {
+
+            .language-switcher {
+                margin-left: 0;
+                margin-top: 12px;
+            }
+
+        }
 
         @media (max-width: 800px) {
 
@@ -251,13 +310,21 @@
             </a>
 
             <nav class="main-nav">
-                <a href="../../index.html">HOME</a>
-                <a href="../../games/memory-is-wrong/index.html">GAMES</a>
-                <a href="about.html">ABOUT</a>
-                <a href="news.html">NEWS</a>
-                <a href="press-kit.html">PRESS KIT</a>
-                <a href="contact.html">CONTACT</a>
+                <a href="../../index.html" data-i18n="nav.home">HOME</a>
+                <a href="../../games/memory-is-wrong/index.html" data-i18n="nav.games">GAMES</a>
+                <a href="about.html" data-i18n="nav.about">ABOUT</a>
+                <a href="news.html" data-i18n="nav.news">NEWS</a>
+                <a href="press-kit.html" data-i18n="nav.press">PRESS KIT</a>
+                <a href="contact.html" data-i18n="nav.contact">CONTACT</a>
             </nav>
+
+            <div class="language-switcher">
+                <select id="language-select" aria-label="Select language">
+                    <option value="en">EN</option>
+                    <option value="ru">RU</option>
+                    <option value="ja">JP</option>
+                </select>
+            </div>
 
         </div>
 
@@ -272,16 +339,16 @@
 
             <div class="container reveal">
 
-                <p class="section-label">
+                <p class="section-label" data-i18n="about.hero.label">
                     REDLIGHT / ABOUT THE STUDIO
                 </p>
 
-                <h1>
+                <h1 data-i18n-html="about.hero.title">
                     BEYOND<br>
                     <span>REALITY.</span>
                 </h1>
 
-                <p class="about-intro">
+                <p class="about-intro" data-i18n="about.hero.intro">
                     We are REDlight — an independent game studio
                     creating atmospheric worlds, psychological
                     experiences and stories that stay with you.
@@ -300,28 +367,28 @@
 
                 <div class="about-block reveal">
 
-                    <p class="section-label">
+                    <p class="section-label" data-i18n="about.who.label">
                         01 / WHO WE ARE
                     </p>
 
-                    <h2>
+                    <h2 data-i18n-html="about.who.title">
                         A DIFFERENT WAY<br>
                         TO EXPERIENCE <span>GAMES.</span>
                     </h2>
 
-                    <p>
+                    <p data-i18n="about.who.text1">
                         REDlight is an independent game studio
                         built around a passion for creating
                         distinctive and memorable experiences.
                     </p>
 
-                    <p>
+                    <p data-i18n="about.who.text2">
                         We focus on atmosphere, storytelling
                         and the relationship between the player
                         and the world around them.
                     </p>
 
-                    <p>
+                    <p data-i18n="about.who.text3">
                         Our goal is not simply to create games
                         that people play, but experiences
                         that people remember.
@@ -332,16 +399,16 @@
 
                 <div class="about-block reveal">
 
-                    <p class="section-label">
+                    <p class="section-label" data-i18n="about.approach.label">
                         02 / OUR APPROACH
                     </p>
 
-                    <h2>
+                    <h2 data-i18n-html="about.approach.title">
                         EVERY DETAIL<br>
                         HAS A <span>PURPOSE.</span>
                     </h2>
 
-                    <p>
+                    <p data-i18n="about.approach.text1">
                         We believe that atmosphere is built
                         through details.
 
@@ -350,7 +417,7 @@
                         character interactions.
                     </p>
 
-                    <p>
+                    <p data-i18n="about.approach.text2">
                         Every element should contribute
                         to the experience and make the
                         world feel believable, even when
@@ -370,11 +437,11 @@
 
             <div class="container reveal">
 
-                <p class="section-label">
+                <p class="section-label" data-i18n="about.philosophy.label">
                     03 / OUR PHILOSOPHY
                 </p>
 
-                <h2>
+                <h2 data-i18n="about.philosophy.title">
                     WHAT WE BELIEVE.
                 </h2>
 
@@ -384,11 +451,11 @@
 
                         <span class="number">01</span>
 
-                        <h3>
+                        <h3 data-i18n="about.philosophy.card1.title">
                             ATMOSPHERE
                         </h3>
 
-                        <p>
+                        <p data-i18n="about.philosophy.card1.text">
                             A world should make you feel something
                             before it tells you anything.
                         </p>
@@ -400,11 +467,11 @@
 
                         <span class="number">02</span>
 
-                        <h3>
+                        <h3 data-i18n="about.philosophy.card2.title">
                             STORYTELLING
                         </h3>
 
-                        <p>
+                        <p data-i18n="about.philosophy.card2.text">
                             The most memorable stories are those
                             that make you question what you know.
                         </p>
@@ -416,11 +483,11 @@
 
                         <span class="number">03</span>
 
-                        <h3>
+                        <h3 data-i18n="about.philosophy.card3.title">
                             EXPERIENCE
                         </h3>
 
-                        <p>
+                        <p data-i18n="about.philosophy.card3.text">
                             Every interaction should have meaning
                             and contribute to the player's journey.
                         </p>
@@ -440,16 +507,16 @@
 
             <div class="container reveal">
 
-                <p class="section-label">
+                <p class="section-label" data-i18n="about.vision.label">
                     04 / OUR VISION
                 </p>
 
-                <h2>
+                <h2 data-i18n-html="about.vision.title">
                     WE ARE JUST<br>
                     GETTING <span>STARTED.</span>
                 </h2>
 
-                <p class="vision-text">
+                <p class="vision-text" data-i18n="about.vision.text">
                     REDlight is at the beginning of its journey.
 
                     We are focused on building our first projects,
@@ -460,7 +527,8 @@
                 </p>
 
                 <a href="../../games/memory-is-wrong/index.html"
-                   class="vision-link">
+                   class="vision-link"
+                   data-i18n="about.vision.link">
                     DISCOVER OUR FIRST PROJECT →
                 </a>
 
@@ -483,12 +551,12 @@
 
             <nav class="footer-navigation">
 
-                <a href="../../index.html">HOME</a>
-                <a href="../../games/memory-is-wrong/index.html">GAMES</a>
-                <a href="about.html">ABOUT</a>
-                <a href="news.html">NEWS</a>
-                <a href="press-kit.html">PRESS KIT</a>
-                <a href="contact.html">CONTACT</a>
+                <a href="../../index.html" data-i18n="nav.home">HOME</a>
+                <a href="../../games/memory-is-wrong/index.html" data-i18n="nav.games">GAMES</a>
+                <a href="about.html" data-i18n="nav.about">ABOUT</a>
+                <a href="news.html" data-i18n="nav.news">NEWS</a>
+                <a href="press-kit.html" data-i18n="nav.press">PRESS KIT</a>
+                <a href="contact.html" data-i18n="nav.contact">CONTACT</a>
 
             </nav>
 
@@ -514,7 +582,7 @@
 
             </div>
 
-            <p class="footer-copy">
+            <p class="footer-copy" data-i18n="footer.copyright">
                 © 2026 REDlight. All rights reserved.
             </p>
 
@@ -523,6 +591,9 @@
     </footer>
 
 
+    <!-- SCRIPTS -->
+
+    <script src="../../js/translations.js"></script>
     <script src="../../js/main.js"></script>
 
 </body>
