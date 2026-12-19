@@ -139,6 +139,27 @@
             color: #e8e8e0;
         }
 
+        /* FOOTER NAVIGATION */
+
+        .footer-navigation {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .footer-navigation a {
+            color: #777;
+            font-size: 9px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-navigation a:hover,
+        .footer-navigation a.active {
+            color: #b83a3a;
+        }
+
         @media (max-width: 700px) {
 
             .contact-grid {
@@ -151,6 +172,22 @@
 
             .contact-card {
                 padding: 25px;
+            }
+
+            .footer-navigation {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+                gap: 25px;
+            }
+
+            .footer-socials {
+                justify-content: center;
+                flex-wrap: wrap;
             }
 
         }
@@ -173,10 +210,10 @@
             <nav class="main-nav">
                 <a href="../../index.html">HOME</a>
                 <a href="../../games/memory-is-wrong/index.html">GAMES</a>
-                <a href="../../index.html#about">ABOUT</a>
-                <a href="../../index.html#news">NEWS</a>
-                <a href="../../index.html#press">PRESS KIT</a>
-                <a href="contact.html">CONTACT</a>
+                <a href="about.html">ABOUT</a>
+                <a href="news.html">NEWS</a>
+                <a href="press-kit.html">PRESS KIT</a>
+                <a href="contact.html" class="active">CONTACT</a>
             </nav>
 
         </div>
@@ -227,12 +264,9 @@
 
                 <div class="contact-grid">
 
-                    <!-- BUSINESS -->
                     <article class="contact-card">
 
-                        <h3>
-                            BUSINESS INQUIRIES
-                        </h3>
+                        <h3>BUSINESS INQUIRIES</h3>
 
                         <p>
                             For business proposals, partnerships,
@@ -245,19 +279,14 @@
                             SEND AN EMAIL ↗
                         </a>
 
-                        <p>
-                            redlightsupport0@gmail.com
-                        </p>
+                        <p>redlightsupport0@gmail.com</p>
 
                     </article>
 
 
-                    <!-- GENERAL -->
                     <article class="contact-card">
 
-                        <h3>
-                            GENERAL CONTACT
-                        </h3>
+                        <h3>GENERAL CONTACT</h3>
 
                         <p>
                             For questions about REDlight,
@@ -269,19 +298,14 @@
                             SEND AN EMAIL ↗
                         </a>
 
-                        <p>
-                            redlightsupport0@gmail.com
-                        </p>
+                        <p>redlightsupport0@gmail.com</p>
 
                     </article>
 
 
-                    <!-- SOCIAL MEDIA -->
                     <article class="contact-card">
 
-                        <h3>
-                            SOCIAL MEDIA
-                        </h3>
+                        <h3>SOCIAL MEDIA</h3>
 
                         <p>
                             Follow REDlight and stay updated
@@ -313,12 +337,9 @@
                     </article>
 
 
-                    <!-- STUDIO -->
                     <article class="contact-card">
 
-                        <h3>
-                            REDLIGHT STUDIO
-                        </h3>
+                        <h3>REDLIGHT STUDIO</h3>
 
                         <p>
                             Independent game studio.
@@ -357,6 +378,17 @@
                 RED<span>LIGHT</span>
             </a>
 
+            <nav class="footer-navigation">
+
+                <a href="../../index.html">HOME</a>
+                <a href="../../games/memory-is-wrong/index.html">GAMES</a>
+                <a href="about.html">ABOUT</a>
+                <a href="news.html">NEWS</a>
+                <a href="press-kit.html">PRESS KIT</a>
+                <a href="contact.html" class="active">CONTACT</a>
+
+            </nav>
+
             <div class="footer-socials">
 
                 <a href="https://www.youtube.com/@redldlight"
@@ -380,7 +412,7 @@
             </div>
 
             <p class="footer-copy">
-                © 2026 REDlight. All rights reserved.
+                © 2026 REDLIGHT STUDIO. ALL RIGHTS RESERVED.
             </p>
 
         </div>
