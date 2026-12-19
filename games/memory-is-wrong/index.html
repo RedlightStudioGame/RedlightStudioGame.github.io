@@ -1,1 +1,322 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Memory is Wrong — REDlight</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080909;
+    color: #e8e8e5;
+    font-family: 'Inter', sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    background: #090a0a;
+    border-bottom: 1px solid #252525;
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #a52c2c;
+}
+
+.back {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    position: relative;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.35)),
+        linear-gradient(0deg, #080909, transparent 40%),
+        url('../../images/backgrounds/hero-background.png') center/cover;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.studio {
+    color: #b13b3b;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(55px, 9vw, 110px);
+    line-height: .95;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.subtitle {
+    margin-top: 25px;
+    color: #aaa;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.description {
+    margin-top: 35px;
+    max-width: 500px;
+    line-height: 1.8;
+    color: #bdbdbd;
+    font-size: 15px;
+}
+
+.section {
+    padding: 100px 10%;
+    border-bottom: 1px solid #1d1d1d;
+}
+
+.section-label {
+    color: #a43a3a;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 42px;
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.text {
+    max-width: 750px;
+    color: #aaa;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.trailer {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #111;
+    border: 1px solid #292929;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.info-item {
+    border-top: 1px solid #383838;
+    padding-top: 20px;
+}
+
+.info-item span {
+    display: block;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.info-item strong {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+footer {
+    padding: 40px 10%;
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 2px;
+    display: flex;
+    justify-content: space-between;
+}
+
+@media(max-width: 700px) {
+    header {
+        padding: 0 6%;
+    }
+
+    .hero {
+        padding: 80px 7%;
+    }
+
+    .section {
+        padding: 70px 7%;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../../index.html" class="logo">
+        RED<span>LIGHT</span>
+    </a>
+
+    <a href="../../index.html#games" class="back">
+        ← Back to studio
+    </a>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="studio">REDLIGHT PRESENTS</div>
+
+        <h1>Memory<br>is Wrong</h1>
+
+        <div class="subtitle">
+            Psychological Horror · Mystery
+        </div>
+
+        <p class="description">
+            Some memories are better left forgotten.
+            But what happens when you can no longer
+            distinguish what is real from what your
+            mind wants you to remember?
+        </p>
+
+    </div>
+</section>
+
+<section class="section">
+
+    <div class="section-label">01 / ABOUT THE GAME</div>
+
+    <h2>What is Memory is Wrong?</h2>
+
+    <p class="text">
+        Memory is Wrong is a psychological horror game
+        about memory, perception and the fragile boundary
+        between reality and imagination.
+
+        As you search for answers, familiar things begin
+        to feel unfamiliar. Not everything you see can
+        be trusted. And not everything you remember
+        actually happened.
+    </p>
+
+</section>
+
+<section class="section">
+
+    <div class="section-label">02 / TRAILER</div>
+
+    <h2>Official Trailer</h2>
+
+    <div class="trailer">
+        TRAILER COMING SOON
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-label">03 / GAME INFORMATION</div>
+
+    <h2>Information</h2>
+
+    <div class="info-grid">
+
+        <div class="info-item">
+            <span>DEVELOPER</span>
+            <strong>REDlight</strong>
+        </div>
+
+        <div class="info-item">
+            <span>GENRE</span>
+            <strong>Psychological Horror</strong>
+        </div>
+
+        <div class="info-item">
+            <span>PLATFORM</span>
+            <strong>PC</strong>
+        </div>
+
+        <div class="info-item">
+            <span>ENGINE</span>
+            <strong>Unity</strong>
+        </div>
+
+        <div class="info-item">
+            <span>RELEASE DATE</span>
+            <strong>To be announced</strong>
+        </div>
+
+        <div class="info-item">
+            <span>STATUS</span>
+            <strong>In Development</strong>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <span>© 2026 REDLIGHT</span>
+    <span>MEMORY IS WRONG</span>
+</footer>
+
+</body>
+</html>
+```
