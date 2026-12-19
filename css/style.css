@@ -557,3 +557,75 @@ h2 {
     }
 
 }
+
+/* =====================================
+   SOCIAL LINKS
+===================================== */
+
+.social-links {
+    margin-top: 65px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px 35px;
+}
+
+.social-links .section-label {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.social-links a,
+.footer-socials a {
+    color: #b8b8b0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover,
+.footer-socials a:hover {
+    color: #a63b36;
+}
+
+
+/* =====================================
+   FOOTER SOCIALS
+===================================== */
+
+.footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: center;
+}
+
+
+/* =====================================
+   FOOTER LAYOUT
+===================================== */
+
+.footer-inner {
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .social-links {
+        gap: 18px 22px;
+        margin-top: 45px;
+    }
+
+    .footer-socials {
+        gap: 18px;
+    }
+
+}
