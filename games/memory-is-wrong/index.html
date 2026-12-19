@@ -8,7 +8,6 @@
     <title>Memory is Wrong — REDlight</title>
 
     <meta name="description" content="Memory is Wrong — a psychological horror game by REDlight.">
-
     <meta name="theme-color" content="#090b09">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,10 +20,6 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
         }
 
         body {
@@ -64,7 +59,6 @@
             font-size: 11px;
             letter-spacing: 2px;
             text-decoration: none;
-            transition: color .3s;
         }
 
         .back-link:hover {
@@ -85,12 +79,13 @@
             text-align: center;
         }
 
-        .hero-video {
+        .hero-image {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
             z-index: 0;
         }
 
@@ -98,20 +93,18 @@
             position: absolute;
             inset: 0;
             z-index: 1;
-            background:
-                linear-gradient(
-                    to bottom,
-                    rgba(0,0,0,.55),
-                    rgba(0,0,0,.25) 40%,
-                    rgba(0,0,0,.75)
-                );
+            background: linear-gradient(
+                to bottom,
+                rgba(0,0,0,.55),
+                rgba(0,0,0,.25) 40%,
+                rgba(0,0,0,.75)
+            );
         }
 
         .hero-content {
             position: relative;
             z-index: 2;
             padding: 20px;
-            animation: appear 1.5s ease forwards;
         }
 
         .eyebrow {
@@ -151,7 +144,6 @@
             text-decoration: none;
             font-size: 11px;
             letter-spacing: 3px;
-            transition: .3s;
         }
 
         .trailer-button:hover {
@@ -215,20 +207,6 @@
             max-width: 650px;
         }
 
-        /* ANIMATION */
-
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(25px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         /* MOBILE */
 
         @media (max-width: 600px) {
@@ -258,16 +236,6 @@
                 padding: 100px 8%;
             }
         }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            .hero-content {
-                animation: none;
-            }
-        }
     </style>
 </head>
 
@@ -289,22 +257,10 @@
 
         <section class="hero">
 
-            <!-- BACKGROUND VIDEO -->
-
-            <video
-                class="hero-video"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster="../../images/backgrounds/hero-background.png">
-
-                <source
-                    src="../../videos/background/game-background.mp4"
-                    type="video/mp4">
-
-            </video>
+            <img
+                class="hero-image"
+                src="../../images/games/memory-is-wrong/game-cover.png"
+                alt="Memory is Wrong">
 
             <div class="hero-overlay"></div>
 
