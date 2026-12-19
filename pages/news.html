@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -271,6 +270,24 @@
             color: #9c2929;
         }
 
+        .footer-navigation {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .footer-navigation a {
+            color: #777;
+            font-size: 9px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .footer-navigation a:hover,
+        .footer-navigation a.active {
+            color: #b83a3a;
+        }
+
         .copyright {
             color: #666;
             font-size: 10px;
@@ -329,6 +346,10 @@
                 text-align: center;
             }
 
+            .footer-navigation {
+                justify-content: center;
+            }
+
             .footer-socials {
                 justify-content: center;
                 flex-wrap: wrap;
@@ -344,10 +365,10 @@
 
         <nav>
             <a href="../../index.html">HOME</a>
-            <a href="../../index.html#games">GAMES</a>
+            <a href="../../games/memory-is-wrong/index.html">GAMES</a>
             <a href="about.html">ABOUT</a>
             <a href="news.html" class="active">NEWS</a>
-            <a href="../../index.html#press">PRESS KIT</a>
+            <a href="press-kit.html">PRESS KIT</a>
             <a href="contact.html">CONTACT</a>
         </nav>
     </header>
@@ -415,18 +436,26 @@
             RED<span>LIGHT</span>
         </a>
 
-        <div class="copyright">
-            © 2026 REDLIGHT STUDIO. ALL RIGHTS RESERVED.
-        </div>
+        <nav class="footer-navigation">
+            <a href="../../index.html">HOME</a>
+            <a href="../../games/memory-is-wrong/index.html">GAMES</a>
+            <a href="about.html">ABOUT</a>
+            <a href="news.html" class="active">NEWS</a>
+            <a href="press-kit.html">PRESS KIT</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
 
         <div class="footer-socials">
-            <a href="https://www.youtube.com/@redldlight" target="_blank">YOUTUBE</a>
-            <a href="https://x.com/REDlighhtX" target="_blank">X</a>
-            <a href="https://www.tiktok.com/@redlight_game" target="_blank">TIKTOK</a>
+            <a href="https://www.youtube.com/@redldlight" target="_blank" rel="noopener noreferrer">YOUTUBE</a>
+            <a href="https://x.com/REDlighhtX" target="_blank" rel="noopener noreferrer">X</a>
+            <a href="https://www.tiktok.com/@redlight_game" target="_blank" rel="noopener noreferrer">TIKTOK</a>
+        </div>
+
+        <div class="copyright">
+            © 2026 REDLIGHT STUDIO. ALL RIGHTS RESERVED.
         </div>
 
     </footer>
 
 </body>
 </html>
-```
