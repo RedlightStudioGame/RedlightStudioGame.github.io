@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -177,6 +176,36 @@
         }
 
 
+        /* FOOTER NAVIGATION */
+
+        .footer-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            width: 100%;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .footer-navigation a {
+            color: #888;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-navigation a:hover {
+            color: #b83a3a;
+        }
+
+        .footer-inner {
+            flex-wrap: wrap;
+        }
+
+
         /* MOBILE */
 
         @media (max-width: 800px) {
@@ -196,6 +225,10 @@
             .philosophy,
             .vision {
                 padding: 75px 0;
+            }
+
+            .footer-navigation {
+                gap: 15px;
             }
 
         }
@@ -221,8 +254,8 @@
                 <a href="../../index.html">HOME</a>
                 <a href="../../games/memory-is-wrong/index.html">GAMES</a>
                 <a href="about.html">ABOUT</a>
-                <a href="../../index.html#news">NEWS</a>
-                <a href="../../index.html#press">PRESS KIT</a>
+                <a href="news.html">NEWS</a>
+                <a href="press-kit.html">PRESS KIT</a>
                 <a href="contact.html">CONTACT</a>
             </nav>
 
@@ -448,6 +481,17 @@
                 RED<span>LIGHT</span>
             </a>
 
+            <nav class="footer-navigation">
+
+                <a href="../../index.html">HOME</a>
+                <a href="../../games/memory-is-wrong/index.html">GAMES</a>
+                <a href="about.html">ABOUT</a>
+                <a href="news.html">NEWS</a>
+                <a href="press-kit.html">PRESS KIT</a>
+                <a href="contact.html">CONTACT</a>
+
+            </nav>
+
             <div class="footer-socials">
 
                 <a href="https://www.youtube.com/@redldlight"
@@ -483,4 +527,3 @@
 
 </body>
 </html>
-```
