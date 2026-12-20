@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Materials — REDlight</title>
+
+    <meta name="description" content="Official artwork, illustrations and visual materials from REDlight.">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #080909;
+            color: #f1f1f1;
+        }
+
+        .materials-page {
+            min-height: 100vh;
+            padding: 150px 0 100px;
+        }
+
+        .materials-heading {
+            margin-bottom: 65px;
+        }
+
+        .materials-heading h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(45px, 7vw, 85px);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin: 0 0 15px;
+            letter-spacing: 2px;
+        }
+
+        .materials-heading h1 span {
+            color: #b52a2a;
+        }
+
+        .materials-heading p {
+            color: #999;
+            font-size: 14px;
+            letter-spacing: 1px;
+            max-width: 550px;
+            line-height: 1.7;
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 35px 25px;
+        }
+
+        .material-card {
+            min-width: 0;
+        }
+
+        .material-image {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: #111;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .material-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .5s ease, opacity .3s ease;
+        }
+
+        .material-image:hover img {
+            transform: scale(1.04);
+            opacity: .85;
+        }
+
+        .material-image::after {
+            content: 'VIEW';
+            position: absolute;
+            bottom: 15px;
+            right: 17px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            letter-spacing: 2px;
+            opacity: 0;
+            transition: opacity .3s ease;
+        }
+
+        .material-image:hover::after {
+            opacity: 1;
+        }
+
+        .material-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 16px;
+        }
+
+        .author-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #222;
+            flex-shrink: 0;
+        }
+
+        .author-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .author-name {
+            color: #eee;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .author-link {
+            color: #888;
+            font-size: 11px;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+        .author-link:hover {
+            color: #b52a2a;
+        }
+
+        .material-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 17px;
+            letter-spacing: .5px;
+            margin-top: 13px;
+            color: #ddd;
+        }
+
+        .empty-gallery {
+            color: #777;
+            font-size: 14px;
+            padding: 60px 0;
+            border-top: 1px solid #222;
+            border-bottom: 1px solid #222;
+        }
+
+        /* LIGHTBOX */
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, .96);
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        .lightbox-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: white;
+            font-size: 45px;
+            cursor: pointer;
+            padding: 15px;
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .materials-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .materials-page {
+                padding-top: 120px;
+            }
+
+            .materials-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .lightbox {
+                padding: 15px;
+            }
+
+            .lightbox img {
+                max-width: 100%;
+            }
+
+            .lightbox-arrow {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="../index.html" class="logo">RED<span>LIGHT</span></a>
+
+        <nav class="main-nav">
+            <a href="../index.html">HOME</a>
+            <a href="../games/memory-is-wrong/index.html">GAMES</a>
+            <a href="about.html">ABOUT</a>
+            <a href="news.html">NEWS</a>
+            <a href="materials.html">MATERIALS</a>
+            <a href="fan-materials.html">FAN MATERIALS</a>
+            <a href="press-kit.html">PRESS KIT</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<main class="materials-page">
+
+    <div class="container">
+
+        <div class="materials-heading">
+            <h1>OFFICIAL <span>MATERIALS</span></h1>
+            <p>
+                Artwork, illustrations and visual materials created
+                for REDlight projects.
+            </p>
+        </div>
+
+        <div class="materials-grid" id="materialsGrid"></div>
+
+        <div class="empty-gallery" id="emptyGallery">
+            Official artwork will appear here soon.
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- IMAGE VIEWER -->
+
+<div class="lightbox" id="lightbox">
+
+    <button class="lightbox-close" id="closeLightbox">&times;</button>
+
+    <button class="lightbox-arrow lightbox-prev" id="prevImage">&#10094;</button>
+
+    <img id="lightboxImage" src="" alt="Artwork">
+
+    <button class="lightbox-arrow lightbox-next" id="nextImage">&#10095;</button>
+
+</div>
+
+
+<footer class="site-footer">
+    <div class="container">
+        <p>© 2026 REDlight. All rights reserved.</p>
+    </div>
+</footer>
+
+
+<script>
+
+    /*
+    ADD YOUR ARTWORK HERE.
+
+    image  - artwork file
+    title  - artwork name
+    avatar - author's avatar
+    author - author's nickname
+    profile - link to author's profile
+    */
+
+    const materials = [
+
+        /*
+        {
+            image: "../images/materials/artworks/artwork-01.jpg",
+            title: "Character Artwork",
+            avatar: "../images/materials/authors/author-01.jpg",
+            author: "AuthorName",
+            profile: "https://example.com"
+        }
+        */
+
+    ];
+
+
+    const grid = document.getElementById("materialsGrid");
+    const emptyGallery = document.getElementById("emptyGallery");
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+
+    let currentImage = 0;
+
+
+    function renderGallery() {
+
+        if (materials.length === 0) {
+            emptyGallery.style.display = "block";
+            return;
+        }
+
+        emptyGallery.style.display = "none";
+
+        materials.forEach((item, index) => {
+
+            const card = document.createElement("article");
+            card.className = "material-card";
+
+            card.innerHTML = `
+                <div class="material-image">
+                    <img src="${item.image}" alt="${item.title}">
+                </div>
+
+                <div class="material-author">
+
+                    <img
+                        class="author-avatar"
+                        src="${item.avatar}"
+                        alt="${item.author}"
+                    >
+
+                    <div class="author-info">
+
+                        <span class="author-name">
+                            ${item.author}
+                        </span>
+
+                        <a
+                            class="author-link"
+                            href="${item.profile}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            VIEW PROFILE ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="material-title">
+                    ${item.title}
+                </div>
+            `;
+
+            card.querySelector(".material-image").addEventListener("click", () => {
+                openLightbox(index);
+            });
+
+            grid.appendChild(card);
+
+        });
+
+    }
+
+
+    function openLightbox(index) {
+
+        currentImage = index;
+
+        lightboxImage.src = materials[currentImage].image;
+
+        lightbox.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+    function closeLightbox() {
+
+        lightbox.classList.remove("active");
+
+        document.body.style.overflow = "";
+
+    }
+
+
+    function changeImage(direction) {
+
+        currentImage += direction;
+
+        if (currentImage < 0) {
+            currentImage = materials.length - 1;
+        }
+
+        if (currentImage >= materials.length) {
+            currentImage = 0;
+        }
+
+        lightboxImage.src = materials[currentImage].image;
+
+    }
+
+
+    document.getElementById("closeLightbox").addEventListener("click", closeLightbox);
+
+    document.getElementById("prevImage").addEventListener("click", () => {
+        changeImage(-1);
+    });
+
+    document.getElementById("nextImage").addEventListener("click", () => {
+        changeImage(1);
+    });
+
+
+    lightbox.addEventListener("click", (event) => {
+
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+
+    });
+
+
+    document.addEventListener("keydown", (event) => {
+
+        if (!lightbox.classList.contains("active")) return;
+
+        if (event.key === "Escape") {
+            closeLightbox();
+        }
+
+        if (event.key === "ArrowRight") {
+            changeImage(1);
+        }
+
+        if (event.key === "ArrowLeft") {
+            changeImage(-1);
+        }
+
+    });
+
+
+    renderGallery();
+
+</script>
+
+</body>
+</html>
