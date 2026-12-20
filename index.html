@@ -48,10 +48,31 @@
             color: #e8e8e5;
         }
 
+        /* IMAGE LOGO */
+
+        .site-logo-image {
+            display: block;
+            width: 65px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .site-header .logo,
+        .site-footer .logo {
+            display: flex;
+            align-items: center;
+        }
+
         @media (max-width: 900px) {
             .language-switcher {
                 margin-left: 0;
                 margin-top: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .site-logo-image {
+                width: 52px;
             }
         }
 
@@ -75,7 +96,7 @@
         <div class="container header-inner">
 
             <a href="index.html" class="logo">
-                RED<span>LIGHT</span>
+                <img src="images/logo.png" alt="REDlight" class="site-logo-image">
             </a>
 
             <nav class="main-nav">
@@ -339,7 +360,7 @@
         <div class="container footer-inner">
 
             <a href="index.html" class="logo">
-                RED<span>LIGHT</span>
+                <img src="images/logo.png" alt="REDlight" class="site-logo-image">
             </a>
 
             <nav class="footer-nav">
