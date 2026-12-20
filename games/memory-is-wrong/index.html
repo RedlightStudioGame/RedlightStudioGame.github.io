@@ -74,9 +74,9 @@
             min-height: 650px;
             overflow: hidden;
             display: flex;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
-            text-align: center;
+            text-align: left;
         }
 
         .hero-image {
@@ -89,22 +89,13 @@
             z-index: 0;
         }
 
-        .hero-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            background: linear-gradient(
-                to bottom,
-                rgba(0,0,0,.55),
-                rgba(0,0,0,.25) 40%,
-                rgba(0,0,0,.75)
-            );
-        }
+        /* NO IMAGE DARKENING */
 
         .hero-content {
             position: relative;
             z-index: 2;
-            padding: 20px;
+            padding: 20px 8%;
+            max-width: 900px;
         }
 
         .eyebrow {
@@ -218,6 +209,10 @@
                 min-height: 550px;
             }
 
+            .hero-content {
+                padding: 20px 6%;
+            }
+
             .game-title {
                 letter-spacing: 1px;
             }
@@ -261,8 +256,6 @@
                 class="hero-image"
                 src="../../images/games/memory-is-wrong/game-cover.png"
                 alt="Memory is Wrong">
-
-            <div class="hero-overlay"></div>
 
             <div class="hero-content">
 
