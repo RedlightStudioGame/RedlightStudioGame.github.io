@@ -6,13 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Memory is Wrong — REDlight</title>
-
     <meta name="description" content="Memory is Wrong is a psychological horror game developed by REDlight.">
     <meta name="theme-color" content="#090b09">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../../css/style.css">
@@ -24,11 +22,12 @@
 
         html {
             scroll-behavior: smooth;
+            background: #090b09 !important;
         }
 
         body {
             margin: 0;
-            background: #090b09;
+            background: #090b09 !important;
             color: #eeeeee;
             font-family: 'Inter', sans-serif;
         }
@@ -91,7 +90,6 @@
             display: flex;
             align-items: center;
             justify-content: flex-start;
-
             background-image: url("../../images/games/memory-is-wrong/game-cover.png");
             background-size: cover;
             background-position: center;
@@ -130,7 +128,7 @@
         .game-title .title-line {
             display: block;
             white-space: nowrap;
-            color: #ffffff;
+            color: #ffffff !important;
         }
 
         .game-title .wrong {
@@ -157,9 +155,7 @@
         .section {
             padding: 120px 10%;
             position: relative;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+            background-color: #090b09 !important;
         }
 
         .section-label {
@@ -177,29 +173,32 @@
             text-transform: uppercase;
             margin: 0 0 30px;
             line-height: 1.1;
+            color: #eeeeee;
         }
 
         .section-text {
             max-width: 750px;
-            color: #d0d0d0;
+            color: #a7a7a7;
             font-size: 14px;
             line-height: 2;
         }
 
-        /* ABOUT — 2BLOCK */
+        /* ABOUT */
 
         .about-section {
-            background-image: url("../../images/games/memory-is-wrong/backgrounds/2Block.jpg");
+            background: #090b09 !important;
+            background-color: #090b09 !important;
         }
 
         .about-content {
             max-width: 850px;
         }
 
-        /* TRAILER — 3BLOCK */
+        /* TRAILER */
 
         .trailer-section {
-            background-image: url("../../images/games/memory-is-wrong/backgrounds/3Block.png");
+            background: #070907 !important;
+            background-color: #070907 !important;
         }
 
         .video-container {
@@ -219,10 +218,11 @@
             display: block;
         }
 
-        /* SCREENSHOTS — 4BLOCK */
+        /* SCREENSHOTS */
 
         .screenshots-section {
-            background-image: url("../../images/games/memory-is-wrong/backgrounds/4Block.jpg");
+            background: #090b09 !important;
+            background-color: #090b09 !important;
         }
 
         .gallery {
@@ -275,7 +275,7 @@
 
         .gallery-counter {
             text-align: right;
-            color: #ddd;
+            color: #777;
             font-size: 11px;
             letter-spacing: 2px;
             margin-top: 15px;
@@ -293,7 +293,7 @@
             width: 120px;
             height: 70px;
             object-fit: cover;
-            opacity: .65;
+            opacity: .45;
             cursor: pointer;
             border: 1px solid transparent;
             transition: .3s;
@@ -309,7 +309,8 @@
         /* GAME INFO */
 
         .game-info-section {
-            background: #080a08;
+            background: #070907 !important;
+            background-color: #070907 !important;
         }
 
         .info-grid {
@@ -351,6 +352,8 @@
             color: #666;
             font-size: 10px;
             letter-spacing: 2px;
+            background: #070907 !important;
+            background-color: #070907 !important;
         }
 
         .game-footer a {
@@ -407,6 +410,12 @@
 
             .section {
                 padding: 85px 7%;
+                background-color: #090b09 !important;
+            }
+
+            .trailer-section,
+            .game-info-section {
+                background-color: #070907 !important;
             }
 
             .info-grid {
