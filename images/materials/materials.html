@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Materials — REDlight</title>
+
+    <meta name="description" content="Development materials and visual work from Memory is Wrong by REDlight.">
+
+    <meta name="theme-color" content="#090b09">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #090b09;
+            color: #e8e8e0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .header {
+            width: 100%;
+            padding: 30px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .logo {
+            color: #e8e8e0;
+            font-family: 'Oswald', sans-serif;
+            font-size: 22px;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #a63b36;
+        }
+
+        .back-link {
+            color: #aaa99f;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #a63b36;
+        }
+
+        .page-heading {
+            padding: 100px 8% 70px;
+        }
+
+        .page-label {
+            color: #a63b36;
+            font-size: 11px;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(60px, 10vw, 120px);
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: 3px;
+        }
+
+        .description {
+            margin-top: 25px;
+            color: #aaa99f;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 550px;
+        }
+
+        /* GALLERY */
+
+        .gallery {
+            padding: 0 6% 120px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .gallery-item {
+            width: 100%;
+            overflow: hidden;
+            background: #111410;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* IMAGE VIEWER */
+
+        .viewer {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0,0,0,.95);
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            cursor: pointer;
+        }
+
+        .viewer.active {
+            display: flex;
+        }
+
+        .viewer img {
+            max-width: 95%;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+
+        .viewer-close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: white;
+            font-size: 35px;
+            font-weight: 300;
+        }
+
+        footer {
+            padding: 30px 6%;
+            border-top: 1px solid rgba(255,255,255,.08);
+            color: #77776e;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .header {
+                padding: 22px 6%;
+            }
+
+            .page-heading {
+                padding: 75px 7% 50px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+                padding: 0 5% 80px;
+                gap: 12px;
+            }
+
+            .viewer {
+                padding: 15px;
+            }
+
+            .viewer img {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a href="../index.html" class="logo">
+            RED<span>LIGHT</span>
+        </a>
+
+        <a href="../index.html" class="back-link">
+            ← BACK TO STUDIO
+        </a>
+
+    </header>
+
+    <main>
+
+        <section class="page-heading">
+
+            <p class="page-label">
+                REDLIGHT STUDIO / MEMORY IS WRONG
+            </p>
+
+            <h1>MATERIALS</h1>
+
+            <p class="description">
+                A collection of visual materials and development
+                work from Memory is Wrong.
+            </p>
+
+        </section>
+
+        <section class="gallery" id="gallery">
+
+            <!-- Images will be added here -->
+
+        </section>
+
+    </main>
+
+    <div class="viewer" id="viewer">
+        <span class="viewer-close">&times;</span>
+        <img src="" alt="Material preview" id="viewer-image">
+    </div>
+
+    <footer>
+        © 2026 REDLIGHT STUDIO
+    </footer>
+
+    <script>
+
+        const gallery = document.getElementById('gallery');
+
+        const viewer = document.getElementById('viewer');
+
+        const viewerImage = document.getElementById('viewer-image');
+
+        /*
+        ADD NEW IMAGES HERE.
+
+        Example:
+        'image-01.jpg',
+        'image-02.png',
+        'image-03.webp'
+        */
+
+        const images = [];
+
+        images.forEach(file => {
+
+            const item = document.createElement('div');
+
+            item.className = 'gallery-item';
+
+            const img = document.createElement('img');
+
+            img.src = '../images/materials/' + file;
+
+            img.alt = 'Memory is Wrong development material';
+
+            item.appendChild(img);
+
+            gallery.appendChild(item);
+
+            item.addEventListener('click', () => {
+
+                viewerImage.src = img.src;
+
+                viewer.classList.add('active');
+
+            });
+
+        });
+
+        viewer.addEventListener('click', () => {
+
+            viewer.classList.remove('active');
+
+            viewerImage.src = '';
+
+        });
+
+    </script>
+
+</body>
+</html>
