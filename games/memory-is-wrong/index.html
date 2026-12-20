@@ -8,7 +8,6 @@
     <title>Memory is Wrong — REDlight</title>
 
     <meta name="description" content="Memory is Wrong is a psychological horror game developed by REDlight.">
-
     <meta name="theme-color" content="#090b09">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,15 +53,14 @@
         }
 
         .studio-logo {
-            font-family: 'Oswald', sans-serif;
-            font-size: 25px;
-            font-weight: 600;
-            letter-spacing: 3px;
-            color: #fff;
+            display: inline-flex;
+            align-items: center;
         }
 
-        .studio-logo span {
-            color: #a52b2b;
+        .studio-logo img {
+            width: 150px;
+            height: auto;
+            display: block;
         }
 
         .header-nav {
@@ -86,8 +84,9 @@
         /* HERO */
 
         .hero {
-            min-height: 100vh;
             width: 100%;
+            aspect-ratio: 16 / 9;
+            min-height: 0;
             position: relative;
 
             display: flex;
@@ -364,6 +363,10 @@
                 gap: 18px;
             }
 
+            .studio-logo img {
+                width: 120px;
+            }
+
             .header-nav {
                 gap: 18px;
                 flex-wrap: wrap;
@@ -375,6 +378,7 @@
             }
 
             .hero {
+                aspect-ratio: auto;
                 min-height: 90vh;
                 background-position: center;
             }
@@ -428,7 +432,7 @@
     <header class="game-header">
 
         <a href="../../index.html" class="studio-logo">
-            RED<span>light</span>
+            <img src="../../images/logo.png" alt="REDlight Studio">
         </a>
 
         <nav class="header-nav">
@@ -566,7 +570,7 @@
             </div>
 
             <div class="gallery-counter" id="galleryCounter">
-                01 / 05
+                01 / 03
             </div>
 
             <div class="gallery-thumbnails" id="galleryThumbnails"></div>
@@ -638,7 +642,6 @@
             'screenshot-01.png',
             'screenshot-02.png',
             'screenshot-03.png'
-            screenshot-04.jpg ,,
         ];
 
         const screenshotFolder =
