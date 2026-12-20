@@ -90,10 +90,18 @@
             display: flex;
             align-items: center;
             justify-content: flex-start;
-            background-image: url("../../images/games/memory-is-wrong/game-cover.png");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+            overflow: hidden;
+            background: #090b09;
+        }
+
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
         }
 
         .hero-content {
@@ -401,7 +409,10 @@
             .hero {
                 aspect-ratio: auto;
                 min-height: 90vh;
-                background-position: center;
+            }
+
+            .hero-video {
+                object-position: center;
             }
 
             .hero-content {
@@ -468,6 +479,10 @@
     <!-- HERO -->
 
     <section class="hero">
+
+        <video class="hero-video" autoplay muted loop playsinline preload="auto">
+            <source src="../../videos/background/hero-background.mp4" type="video/mp4">
+        </video>
 
         <div class="hero-content">
 
