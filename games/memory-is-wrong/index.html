@@ -7,232 +7,415 @@
 
     <title>Memory is Wrong — REDlight</title>
 
-    <meta name="description" content="Memory is Wrong — a psychological horror game by REDlight.">
+    <meta name="description" content="Memory is Wrong is a psychological horror game developed by REDlight.">
+
     <meta name="theme-color" content="#090b09">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style.css">
 
     <style>
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
+            margin: 0;
             background: #090b09;
-            color: #e8e8e0;
+            color: #eeeeee;
             font-family: 'Inter', sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
         }
 
         /* HEADER */
 
-        .header {
+        .game-header {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            padding: 30px 6%;
+            z-index: 10;
+            padding: 28px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            z-index: 10;
         }
 
-        .logo {
-            color: #e8e8e0;
+        .studio-logo {
             font-family: 'Oswald', sans-serif;
-            font-size: 22px;
+            font-size: 25px;
+            font-weight: 600;
             letter-spacing: 3px;
-            text-decoration: none;
+            color: #fff;
         }
 
-        .logo span {
-            color: #a63b36;
+        .studio-logo span {
+            color: #a52b2b;
         }
 
-        .back-link {
-            color: #aaa99f;
+        .header-nav {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: #c5c5c5;
             font-size: 11px;
             letter-spacing: 2px;
-            text-decoration: none;
+            font-weight: 600;
+            transition: color .3s;
         }
 
-        .back-link:hover {
-            color: #a63b36;
+        .header-nav a:hover {
+            color: #65baff;
         }
 
         /* HERO */
 
         .hero {
+            min-height: 100vh;
+            width: 100%;
             position: relative;
-            width: 100%;
-            height: 100vh;
-            min-height: 650px;
-            overflow: hidden;
+
             display: flex;
-            justify-content: flex-start;
             align-items: center;
-            text-align: left;
-        }
+            justify-content: flex-start;
 
-        .hero-image {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            z-index: 0;
+            background-image: url("../../images/games/memory-is-wrong/game-cover.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
-
-        /* NO IMAGE DARKENING */
 
         .hero-content {
             position: relative;
             z-index: 2;
-            padding: 20px 8%;
-            max-width: 900px;
+            padding: 100px 8% 60px;
+            max-width: 850px;
+            text-align: left;
         }
 
-        .eyebrow {
-            color: #c0bdb2;
+        .hero-label {
+            color: #65baff;
             font-size: 11px;
-            letter-spacing: 6px;
-            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
         }
 
         .game-title {
             font-family: 'Oswald', sans-serif;
-            font-size: clamp(65px, 12vw, 150px);
-            font-weight: 500;
-            line-height: .9;
-            letter-spacing: 4px;
-            text-transform: uppercase;
+            font-size: clamp(65px, 10vw, 130px);
+            font-weight: 700;
+            line-height: .95;
+            letter-spacing: -2px;
+            color: #ffffff;
+            margin: 0;
         }
 
-     .game-title {
-    color: #ffffff;
-}
+        .game-title span {
+            display: block;
+            color: #65baff;
+        }
 
-.game-title span {
-    display: block;
-    color: #65baff;
-}
-
-        .subtitle {
+        .hero-description {
             margin-top: 30px;
-            color: #d0cec5;
-            font-size: 11px;
-            letter-spacing: 4px;
+            max-width: 480px;
+            color: #d0d0d0;
+            font-size: 14px;
+            line-height: 1.9;
         }
 
-        .trailer-button {
-            display: inline-block;
+        .hero-bottom {
             margin-top: 45px;
-            padding: 16px 35px;
-            border: 1px solid rgba(255,255,255,.55);
-            color: #fff;
-            text-decoration: none;
-            font-size: 11px;
+            color: #888;
+            font-size: 10px;
             letter-spacing: 3px;
         }
 
-        .trailer-button:hover {
-            background: #a63b36;
-            border-color: #a63b36;
-        }
+        /* GENERAL SECTIONS */
 
-        .scroll-indicator {
-            position: absolute;
-            z-index: 2;
-            bottom: 35px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #aaa99f;
-            font-size: 9px;
-            letter-spacing: 4px;
-        }
-
-        .scroll-indicator::after {
-            content: "";
-            display: block;
-            width: 1px;
-            height: 45px;
-            background: #a63b36;
-            margin: 15px auto 0;
-        }
-
-        /* NEXT SECTION */
-
-        .intro {
-            min-height: 100vh;
-            padding: 140px 10%;
-            display: flex;
-            align-items: center;
-            background: #090b09;
-        }
-
-        .intro-content {
-            max-width: 800px;
+        .section {
+            padding: 120px 10%;
+            position: relative;
         }
 
         .section-label {
-            color: #a63b36;
-            font-size: 11px;
-            letter-spacing: 4px;
-            margin-bottom: 30px;
+            color: #65baff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
         }
 
-        .intro h2 {
+        .section-title {
             font-family: 'Oswald', sans-serif;
-            font-size: clamp(45px, 8vw, 90px);
-            font-weight: 400;
-            line-height: 1.05;
-            margin-bottom: 35px;
+            font-size: clamp(38px, 6vw, 65px);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin: 0 0 30px;
+            line-height: 1.1;
         }
 
-        .intro p {
-            color: #aaa99f;
-            font-size: 15px;
+        .section-text {
+            max-width: 750px;
+            color: #a7a7a7;
+            font-size: 14px;
             line-height: 2;
-            max-width: 650px;
+        }
+
+        /* ABOUT */
+
+        .about-section {
+            background: #0c0e0c;
+        }
+
+        .about-content {
+            max-width: 850px;
+        }
+
+        /* TRAILER */
+
+        .trailer-section {
+            background: #080a08;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            aspect-ratio: 16 / 9;
+            margin: 50px auto 0;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        /* SCREENSHOTS */
+
+        .screenshots-section {
+            background: #0c0e0c;
+        }
+
+        .gallery {
+            width: 100%;
+            max-width: 1100px;
+            margin: 50px auto 0;
+        }
+
+        .gallery-main {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #050505;
+            overflow: hidden;
+        }
+
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .gallery-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border: 1px solid rgba(255,255,255,.3);
+            background: rgba(0,0,0,.65);
+            color: #fff;
+            font-size: 25px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .gallery-button:hover {
+            background: #65baff;
+            color: #000;
+        }
+
+        .gallery-prev {
+            left: 15px;
+        }
+
+        .gallery-next {
+            right: 15px;
+        }
+
+        .gallery-counter {
+            text-align: right;
+            color: #777;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-top: 15px;
+        }
+
+        .gallery-thumbnails {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .gallery-thumbnails img {
+            width: 120px;
+            height: 70px;
+            object-fit: cover;
+            opacity: .45;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: .3s;
+            flex-shrink: 0;
+        }
+
+        .gallery-thumbnails img:hover,
+        .gallery-thumbnails img.active {
+            opacity: 1;
+            border-color: #65baff;
+        }
+
+        /* GAME INFO */
+
+        .game-info-section {
+            background: #080a08;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            max-width: 900px;
+            margin-top: 50px;
+        }
+
+        .info-item {
+            border-top: 1px solid #292929;
+            padding-top: 20px;
+        }
+
+        .info-item h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin: 0 0 12px;
+        }
+
+        .info-item p {
+            color: #888;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* FOOTER */
+
+        .game-footer {
+            padding: 35px 8%;
+            border-top: 1px solid #202220;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .game-footer a {
+            color: #aaa;
+            transition: color .3s;
+        }
+
+        .game-footer a:hover {
+            color: #65baff;
         }
 
         /* MOBILE */
 
-        @media (max-width: 600px) {
-            .header {
+        @media (max-width: 768px) {
+
+            .game-header {
                 padding: 22px 6%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
             }
 
-            .hero {
-                min-height: 550px;
+            .header-nav {
+                gap: 18px;
+                flex-wrap: wrap;
             }
 
-            .hero-content {
-                padding: 20px 6%;
-            }
-
-            .game-title {
+            .header-nav a {
+                font-size: 9px;
                 letter-spacing: 1px;
             }
 
-            .eyebrow {
-                font-size: 9px;
-                letter-spacing: 4px;
+            .hero {
+                min-height: 90vh;
+                background-position: center;
             }
 
-            .subtitle {
-                font-size: 9px;
-                letter-spacing: 2px;
+            .hero-content {
+                padding: 140px 6% 60px;
             }
 
-            .intro {
-                padding: 100px 8%;
+            .game-title {
+                font-size: clamp(55px, 15vw, 90px);
+            }
+
+            .hero-description {
+                font-size: 12px;
+            }
+
+            .section {
+                padding: 85px 7%;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .gallery-button {
+                width: 38px;
+                height: 38px;
+                font-size: 20px;
+            }
+
+            .gallery-thumbnails img {
+                width: 90px;
+                height: 55px;
+            }
+
+            .game-footer {
+                padding: 30px 6%;
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
             }
         }
     </style>
@@ -240,81 +423,310 @@
 
 <body>
 
-    <header class="header">
+    <!-- HEADER -->
 
-        <a href="../../index.html" class="logo">
-            RED<span>LIGHT</span>
+    <header class="game-header">
+
+        <a href="../../index.html" class="studio-logo">
+            RED<span>light</span>
         </a>
 
-        <a href="../../index.html" class="back-link">
-            ← BACK TO STUDIO
-        </a>
+        <nav class="header-nav">
+            <a href="#intro">ABOUT</a>
+            <a href="#trailer">TRAILER</a>
+            <a href="#screenshots">SCREENSHOTS</a>
+        </nav>
 
     </header>
 
-    <main>
 
-        <section class="hero">
+    <!-- HERO -->
 
-            <img
-                class="hero-image"
-                src="../../images/games/memory-is-wrong/game-cover.png"
-                alt="Memory is Wrong">
+    <section class="hero">
 
-            <div class="hero-content">
+        <div class="hero-content">
 
-                <p class="eyebrow">
-                    REDLIGHT PRESENTS
-                </p>
+            <div class="hero-label">
+                REDLIGHT PRESENTS
+            </div>
 
-                <h1 class="game-title">
-                    MEMORY
-                    <span>IS WRONG</span>
-                </h1>
+            <h1 class="game-title">
+                MEMORY IS
+                <span>WRONG</span>
+            </h1>
 
-                <p class="subtitle">
-                    A PSYCHOLOGICAL HORROR EXPERIENCE
-                </p>
+            <p class="hero-description">
+                A psychological horror experience where memories
+                cannot always be trusted, and the truth is not
+                necessarily what you remember.
+            </p>
 
-                <a href="#intro" class="trailer-button">
-                    DISCOVER THE GAME
-                </a>
+            <div class="hero-bottom">
+                AN UPCOMING PSYCHOLOGICAL HORROR GAME
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="section about-section" id="intro">
+
+        <div class="about-content">
+
+            <div class="section-label">
+                ABOUT THE GAME
+            </div>
+
+            <h2 class="section-title">
+                SOME THINGS ARE BETTER FORGOTTEN
+            </h2>
+
+            <p class="section-text">
+                Memory is Wrong is a psychological horror game
+                about memory, uncertainty and the things we
+                choose not to remember.
+
+                <br><br>
+
+                As you try to piece together what happened,
+                familiar things begin to feel strange.
+                But can you trust what you see?
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRAILER -->
+
+    <section class="section trailer-section" id="trailer">
+
+        <div class="section-label">
+            WATCH THE TEASER
+        </div>
+
+        <h2 class="section-title">
+            TRAILER
+        </h2>
+
+        <div class="video-container">
+
+            <iframe
+                src="https://www.youtube-nocookie.com/embed/ByK9k49Kmxo"
+                title="Memory is Wrong — Teaser"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREENSHOTS -->
+
+    <section class="section screenshots-section" id="screenshots">
+
+        <div class="section-label">
+            GAME MATERIALS
+        </div>
+
+        <h2 class="section-title">
+            SCREENSHOTS
+        </h2>
+
+        <div class="gallery">
+
+            <div class="gallery-main">
+
+                <img
+                    id="mainScreenshot"
+                    src="../../images/games/memory-is-wrong/screenshots/screenshot-01.png"
+                    alt="Memory is Wrong screenshot">
+
+                <button
+                    class="gallery-button gallery-prev"
+                    id="prevSlide"
+                    aria-label="Previous screenshot">
+                    &#10094;
+                </button>
+
+                <button
+                    class="gallery-button gallery-next"
+                    id="nextSlide"
+                    aria-label="Next screenshot">
+                    &#10095;
+                </button>
 
             </div>
 
-            <div class="scroll-indicator">
-                SCROLL TO DISCOVER
+            <div class="gallery-counter" id="galleryCounter">
+                01 / 05
             </div>
 
-        </section>
+            <div class="gallery-thumbnails" id="galleryThumbnails"></div>
 
-        <section class="intro" id="intro">
+        </div>
 
-            <div class="intro-content">
+    </section>
 
-                <p class="section-label">
-                    ABOUT THE GAME
-                </p>
 
-                <h2>
-                    SOME MEMORIES<br>
-                    SHOULD STAY<br>
-                    <span style="color:#a63b36;">FORGOTTEN.</span>
-                </h2>
+    <!-- GAME INFORMATION -->
 
-                <p>
-                    Memory is Wrong is a psychological horror
-                    experience where memories, perception
-                    and reality begin to blur.
+    <section class="section game-info-section">
 
-                    Some things are better left forgotten.
-                </p>
+        <div class="section-label">
+            INFORMATION
+        </div>
 
+        <h2 class="section-title">
+            GAME DETAILS
+        </h2>
+
+        <div class="info-grid">
+
+            <div class="info-item">
+                <h3>GENRE</h3>
+                <p>Psychological Horror / Mystery</p>
             </div>
 
-        </section>
+            <div class="info-item">
+                <h3>DEVELOPER</h3>
+                <p>REDlight</p>
+            </div>
 
-    </main>
+            <div class="info-item">
+                <h3>PLATFORM</h3>
+                <p>PC</p>
+            </div>
+
+            <div class="info-item">
+                <h3>RELEASE DATE</h3>
+                <p>To be announced</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="game-footer">
+
+        <span>
+            © 2026 REDLIGHT STUDIO
+        </span>
+
+        <a href="../../index.html">
+            BACK TO REDLIGHT
+        </a>
+
+    </footer>
+
+
+    <!-- SCREENSHOT SLIDER SCRIPT -->
+
+    <script>
+
+        const screenshots = [
+            'screenshot-01.png',
+            'screenshot-02.png',
+            'screenshot-03.png',
+            'screenshot-04.png',
+            'screenshot-05.png'
+        ];
+
+        const screenshotFolder =
+            '../../images/games/memory-is-wrong/screenshots/';
+
+        let currentSlide = 0;
+
+        const mainScreenshot =
+            document.getElementById('mainScreenshot');
+
+        const galleryCounter =
+            document.getElementById('galleryCounter');
+
+        const thumbnailsContainer =
+            document.getElementById('galleryThumbnails');
+
+
+        function showSlide(index) {
+
+            currentSlide =
+                (index + screenshots.length) % screenshots.length;
+
+            mainScreenshot.src =
+                screenshotFolder + screenshots[currentSlide];
+
+            galleryCounter.textContent =
+                String(currentSlide + 1).padStart(2, '0') +
+                ' / ' +
+                String(screenshots.length).padStart(2, '0');
+
+            updateThumbnails();
+
+        }
+
+
+        function updateThumbnails() {
+
+            thumbnailsContainer.innerHTML = '';
+
+            screenshots.forEach((filename, index) => {
+
+                const thumbnail = document.createElement('img');
+
+                thumbnail.src = screenshotFolder + filename;
+
+                thumbnail.alt = 'Screenshot ' + (index + 1);
+
+                if (index === currentSlide) {
+                    thumbnail.classList.add('active');
+                }
+
+                thumbnail.addEventListener('click', () => {
+                    showSlide(index);
+                });
+
+                thumbnail.onerror = () => {
+                    thumbnail.remove();
+                };
+
+                thumbnailsContainer.appendChild(thumbnail);
+
+            });
+
+        }
+
+
+        document.getElementById('prevSlide')
+            .addEventListener('click', () => {
+                showSlide(currentSlide - 1);
+            });
+
+
+        document.getElementById('nextSlide')
+            .addEventListener('click', () => {
+                showSlide(currentSlide + 1);
+            });
+
+
+        mainScreenshot.onerror = () => {
+            mainScreenshot.alt =
+                'Screenshot not found. Check the image filename.';
+        };
+
+
+        showSlide(0);
+
+    </script>
 
 </body>
 </html>
