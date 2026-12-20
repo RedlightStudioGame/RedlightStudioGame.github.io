@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,7 +9,6 @@
     <title>Materials — REDlight</title>
 
     <meta name="description" content="Development materials and visual work from Memory is Wrong by REDlight.">
-
     <meta name="theme-color" content="#090b09">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -209,17 +209,16 @@
 
         </section>
 
-        <section class="gallery" id="gallery">
-
-            <!-- Images will be added here -->
-
-        </section>
+        <section class="gallery" id="gallery"></section>
 
     </main>
 
     <div class="viewer" id="viewer">
+
         <span class="viewer-close">&times;</span>
+
         <img src="" alt="Material preview" id="viewer-image">
+
     </div>
 
     <footer>
@@ -234,22 +233,17 @@
 
         const viewerImage = document.getElementById('viewer-image');
 
-        /*
-        ADD NEW IMAGES HERE.
+        // IMAGE FILES
 
-        Example:
-        'image-01.jpg',
-        'image-02.png',
-        'image-03.webp'
-        */
-
-        const images = [
+             const images = [
             '1.jpg'
             '2.jpg'
         '3.png'
             '4.jpg'
         '5.png'
         ];
+
+        // CREATE GALLERY
 
         images.forEach(file => {
 
@@ -262,6 +256,12 @@
             img.src = '../images/materials/' + file;
 
             img.alt = 'Memory is Wrong development material';
+
+            img.loading = 'lazy';
+
+            img.onerror = () => {
+                item.remove();
+            };
 
             item.appendChild(img);
 
@@ -277,6 +277,8 @@
 
         });
 
+        // CLOSE IMAGE VIEWER
+
         viewer.addEventListener('click', () => {
 
             viewer.classList.remove('active');
@@ -289,3 +291,4 @@
 
 </body>
 </html>
+```
