@@ -88,7 +88,6 @@
             aspect-ratio: 16 / 9;
             min-height: 0;
             position: relative;
-
             display: flex;
             align-items: center;
             justify-content: flex-start;
@@ -99,14 +98,14 @@
             background-repeat: no-repeat;
         }
 
-    .hero-content {
-    position: relative;
-    z-index: 2;
-    padding: 100px 8% 60px;
-    max-width: 850px;
-    text-align: left;
-    transform: translateY(-50px);
-}
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 100px 8% 60px;
+            max-width: 850px;
+            text-align: left;
+            transform: translateY(-50px);
+        }
 
         .hero-label {
             color: #65baff;
@@ -118,25 +117,25 @@
 
         /* GAME TITLE */
 
-   .game-title {
-    font-family: 'Oswald', sans-serif;
-    font-size: clamp(65px, 10vw, 130px);
-    font-weight: 700;
-    line-height: .95;
-    letter-spacing: -2px;
-    color: #ffffff !important;
-    margin: 0;
-}
+        .game-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(65px, 10vw, 130px);
+            font-weight: 700;
+            line-height: .95;
+            letter-spacing: -2px;
+            color: #ffffff !important;
+            margin: 0;
+        }
 
-.game-title .title-line {
-    display: block;
-    white-space: nowrap;
-    color: #ffffff;
-}
+        .game-title .title-line {
+            display: block;
+            white-space: nowrap;
+            color: #ffffff;
+        }
 
-.game-title .wrong {
-    color: #65baff !important;
-}
+        .game-title .wrong {
+            color: #65baff !important;
+        }
 
         .hero-description {
             margin-top: 30px;
@@ -158,6 +157,9 @@
         .section {
             padding: 120px 10%;
             position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
 
         .section-label {
@@ -179,25 +181,25 @@
 
         .section-text {
             max-width: 750px;
-            color: #a7a7a7;
+            color: #d0d0d0;
             font-size: 14px;
             line-height: 2;
         }
 
-        /* ABOUT */
+        /* ABOUT — 2BLOCK */
 
         .about-section {
-            background: #0c0e0c;
+            background-image: url("../../images/games/memory-is-wrong/backgrounds/2Block.jpg");
         }
 
         .about-content {
             max-width: 850px;
         }
 
-        /* TRAILER */
+        /* TRAILER — 3BLOCK */
 
         .trailer-section {
-            background: #080a08;
+            background-image: url("../../images/games/memory-is-wrong/backgrounds/3Block.png");
         }
 
         .video-container {
@@ -217,10 +219,10 @@
             display: block;
         }
 
-        /* SCREENSHOTS */
+        /* SCREENSHOTS — 4BLOCK */
 
         .screenshots-section {
-            background: #0c0e0c;
+            background-image: url("../../images/games/memory-is-wrong/backgrounds/4Block.jpg");
         }
 
         .gallery {
@@ -273,7 +275,7 @@
 
         .gallery-counter {
             text-align: right;
-            color: #777;
+            color: #ddd;
             font-size: 11px;
             letter-spacing: 2px;
             margin-top: 15px;
@@ -291,7 +293,7 @@
             width: 120px;
             height: 70px;
             object-fit: cover;
-            opacity: .45;
+            opacity: .65;
             cursor: pointer;
             border: 1px solid transparent;
             transition: .3s;
@@ -650,7 +652,7 @@
             'screenshot-01.png',
             'screenshot-02.png',
             'screenshot-03.png',
-            'screenshot-04.jpg'
+            'screenshot-04.png'
         ];
 
         const screenshotFolder =
